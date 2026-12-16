@@ -483,6 +483,46 @@ body {
     color: white;
 }
 
+/* ===== FEATURED PROJECT CARD (Roshnai) ===== */
+
+/* spans the full row, with the screenshot on one side and the details on the other */
+.project-card.featured-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+.project-card .featured-media {
+    background: linear-gradient(135deg, #0f6b4f, #14532d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* works for phone (tall) or desktop (wide) screenshots: nothing gets cropped */
+.project-card .featured-media img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.project-card.featured-card .project-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
 /* ===== POSTER COLLAGE CARD ===== */
 
 /* centred on its own last row, same width as the other cards */
@@ -865,5 +905,16 @@ body {
     .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+/* ===== FEATURED CARD ON SMALLER SCREENS (added last so it overrides) ===== */
+@media (max-width: 900px) {
+    .project-card.featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card .featured-media img {
+        max-height: 320px;
     }
 }
